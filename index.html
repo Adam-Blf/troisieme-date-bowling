@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un troisième date ? 🐀🎳</title>
+  <meta name="description" content="J'ai une question pour toi... (façon Ratatouille)" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐀</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,700&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Ratatouille art direction · Paris bistro warmth */
+      --night: #131a2e;        /* Paris night sky */
+      --night-2: #1d2742;
+      --cream: #f6ead0;        /* parchment / tablecloth */
+      --cream-soft: #fbf4e3;
+      --ink: #2a1d12;          /* warm brown text */
+      --tomato: #c2192c;       /* signature red */
+      --tomato-dk: #8f1020;
+      --copper: #c8763c;       /* copper pots */
+      --gold: #e7b54a;         /* warm lamp glow */
+      --olive: #7a7b3f;
+      --muted: #8a6f52;
+      --border: rgba(42, 29, 18, 0.14);
+      --radius: 1.6rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 480px at 50% -8%, rgba(231, 181, 74, 0.28), transparent 60%),
+        radial-gradient(700px 500px at 12% 8%, rgba(200, 118, 60, 0.18), transparent 55%),
+        linear-gradient(170deg, var(--night), var(--night-2) 60%, #0e1322);
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Paris skyline + Eiffel silhouette */
+    .skyline {
+      position: fixed; inset: auto 0 0 0; height: 38vh; z-index: 0;
+      pointer-events: none; opacity: 0.55;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%230b1020'%3E%3Crect x='0' y='220' width='1200' height='80'/%3E%3Crect x='40' y='160' width='80' height='140'/%3E%3Crect x='150' y='190' width='60' height='110'/%3E%3Crect x='240' y='150' width='90' height='150'/%3E%3Crect x='360' y='195' width='70' height='105'/%3E%3Crect x='900' y='150' width='80' height='150'/%3E%3Crect x='1010' y='180' width='60' height='120'/%3E%3Crect x='1095' y='160' width='80' height='140'/%3E%3Cpath d='M600 60 L575 230 L625 230 Z'/%3E%3Cpath d='M567 235 L633 235 L640 300 L560 300 Z'/%3E%3Crect x='592' y='40' width='16' height='40'/%3E%3C/g%3E%3C/svg%3E") bottom center / cover no-repeat;
+    }
+
+    /* warm string lights across the top */
+    .lights {
+      position: fixed; top: 0; left: -5%; width: 110%; height: 60px; z-index: 1;
+      pointer-events: none; display: flex; justify-content: space-around; align-items: flex-start;
+    }
+    .lights span {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px 3px rgba(231, 181, 74, 0.6);
+      margin-top: calc(8px + var(--d, 0) * 14px);
+      animation: twinkle 2.4s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.18s);
+    }
+    @keyframes twinkle { 0%,100%{opacity:.45;} 50%{opacity:1;} }
+
+    .scene { width: min(620px, 100%); position: relative; z-index: 3; }
+
+    .card {
+      position: relative;
+      background:
+        repeating-linear-gradient(45deg, transparent 0 22px, rgba(194, 25, 44, 0.025) 22px 23px),
+        var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 5vw, 3rem);
+      box-shadow: 0 28px 70px -28px rgba(0, 0, 0, 0.75), inset 0 0 0 6px rgba(251, 244, 227, 0.6);
+      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    /* red bistro ribbon on top */
+    .card::before {
+      content: "";
+      position: absolute; left: 1.4rem; right: 1.4rem; top: -10px; height: 14px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(90deg, var(--tomato) 0 18px, var(--cream-soft) 18px 36px);
+      box-shadow: 0 6px 16px -6px rgba(194, 25, 44, 0.6);
+    }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--tomato-dk);
+      background: rgba(194, 25, 44, 0.08);
+      border: 1px solid rgba(194, 25, 44, 0.18);
+      padding: 0.4rem 0.8rem; border-radius: 999px; margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.8rem, 5.6vw, 2.9rem);
+      line-height: 1.04; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.7rem;
+      color: var(--ink);
+    }
+    h1 .grad {
+      font-style: italic;
+      color: var(--tomato);
+      text-shadow: 0 1px 0 rgba(231, 181, 74, 0.4);
+    }
+    .script { font-family: "Caveat", cursive; color: var(--copper); font-weight: 700; }
+
+    p.lead { color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+
+    .field { margin-top: 1.4rem; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--ink); margin-bottom: 0.45rem; }
+    .field input {
+      width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
+      background: var(--cream-soft);
+      border: 1.5px solid var(--border); border-radius: 0.85rem;
+      padding: 0.8rem 1rem; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s; color-scheme: light;
+    }
+    .field input:focus { border-color: var(--tomato); box-shadow: 0 0 0 4px rgba(194, 25, 44, 0.14); }
+    .field input.shake { animation: shake 0.4s; border-color: var(--tomato); }
+    @keyframes shake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-8px);} 40%,80%{transform:translateX(8px);} }
+
+    .btn { font-family: inherit; font-weight: 800; font-size: 1.02rem; border: none; cursor: pointer; border-radius: 0.85rem; padding: 0.9rem 1.4rem; transition: transform 0.15s, box-shadow 0.2s, filter 0.2s; }
+    .btn-primary {
+      width: 100%; margin-top: 1.5rem; color: var(--cream-soft);
+      background: linear-gradient(180deg, var(--tomato), var(--tomato-dk));
+      box-shadow: 0 16px 36px -16px var(--tomato-dk);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .hint { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); text-align: center; min-height: 1.2em; font-family: "Caveat", cursive; font-size: 1.1rem; }
+    .hint.err { color: var(--tomato); }
+
+    .hidden { display: none !important; }
+
+    .answers { position: relative; margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; min-height: 70px; }
+    #yes {
+      color: var(--cream-soft);
+      background: linear-gradient(180deg, var(--olive), #5c5d2c);
+      box-shadow: 0 16px 36px -16px #4a4b22;
+      transition: transform 0.15s, box-shadow 0.2s, font-size 0.25s, padding 0.25s; z-index: 5;
+    }
+    #yes:hover { transform: translateY(-2px) scale(1.03); }
+    #no {
+      color: var(--ink); background: var(--cream-soft);
+      border: 1.5px solid var(--border);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); position: relative;
+    }
+
+    .counter { margin-top: 1.3rem; text-align: center; font-size: 1.1rem; color: var(--muted); min-height: 1.2em; font-family: "Caveat", cursive; }
+
+    .final { text-align: center; }
+    .final .emoji { font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1; animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes pop { 0%{transform:scale(0) rotate(-20deg);opacity:0;} 60%{transform:scale(1.25) rotate(8deg);} 100%{transform:scale(1) rotate(0);opacity:1;} }
+    .final h2 { font-family: "Playfair Display", serif; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: 800; letter-spacing: -0.01em; margin: 0.9rem 0 0.6rem; }
+    .final h2 .grad { font-style: italic; color: var(--tomato); }
+    .final p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+    .final .meta { margin-top: 1.5rem; font-size: 1.15rem; color: var(--copper); font-family: "Caveat", cursive; }
+
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    .foot { margin-top: 1.5rem; text-align: center; font-size: 1rem; color: rgba(246, 234, 208, 0.55); font-family: "Caveat", cursive; }
+  </style>
+</head>
+<body>
+  <div class="skyline"></div>
+  <div class="lights" id="lights"></div>
+  <canvas id="confetti"></canvas>
+
+  <main class="scene">
+    <!-- STAGE 1 : GATE -->
+    <section class="card" id="gate">
+      <span class="eyebrow">🐀 Chez Gusteau · accès cuisine</span>
+      <h1>Hé, petit chef. <span class="grad">Prouve que c'est bien toi.</span></h1>
+      <p class="lead">Deux dates de naissance à entrer pour passer en cuisine. Anyone can cook... mais pas n'importe qui peut entrer. 😏</p>
+
+      <div class="field">
+        <label for="herDate">Ta date de naissance à toi</label>
+        <input type="date" id="herDate" />
+      </div>
+      <div class="field">
+        <label for="myDate">Et la mienne (tu la connais, non ? 👀)</label>
+        <input type="date" id="myDate" />
+      </div>
+
+      <button class="btn btn-primary" id="unlock">Entrer en cuisine 🔓</button>
+      <p class="hint" id="gateHint"></p>
+    </section>
+
+    <!-- STAGE 2 : QUESTION -->
+    <section class="card hidden" id="question">
+      <span class="eyebrow">🎳 Le plat du jour</span>
+      <h1>Veux-tu venir à un <span class="grad">troisième date bowling</span> avec moi ?</h1>
+      <p class="lead script">« La bonne cuisine, c'est comme une troisième date : ça se tente. »</p>
+
+      <div class="answers">
+        <button class="btn" id="yes">Oui 🥹</button>
+        <button class="btn" id="no">Non</button>
+      </div>
+      <p class="counter" id="counter"></p>
+    </section>
+
+    <!-- STAGE 3 : FINAL -->
+    <section class="card final hidden" id="done">
+      <div class="emoji" id="finalEmoji">🐀🎳</div>
+      <h2 id="finalTitle"><span class="grad">Oh, vraiment ?!</span></h2>
+      <p id="finalText">Tu veux bien ?! Attends... laisse-moi reprendre mes esprits. 🥹<br/>Je réserve la piste tout de suite.</p>
+      <p class="meta">Strike garanti. Ou au moins une très bonne ratatouille après. 💫</p>
+    </section>
+
+    <p class="foot">fait avec un peu trop de soin · bon appétit 🍷</p>
+  </main>
+
+  <script>
+    // string lights
+    const lc = document.getElementById("lights");
+    for (let i = 0; i < 36; i++) {
+      const s = document.createElement("span");
+      s.style.setProperty("--i", i);
+      s.style.setProperty("--d", Math.abs(Math.sin(i * 0.9)).toFixed(2));
+      lc.appendChild(s);
+    }
+
+    // ---- Birthday gate ----
+    // Elle (toi qui lis) : 18/11/2004  ·  Moi (Adam) : 20/06/2004
+    const HER = "2004-11-18";
+    const MY = "2004-06-20";
+
+    const gate = document.getElementById("gate");
+    const question = document.getElementById("question");
+    const done = document.getElementById("done");
+    const herDate = document.getElementById("herDate");
+    const myDate = document.getElementById("myDate");
+    const gateHint = document.getElementById("gateHint");
+    let gateTries = 0;
+
+    document.getElementById("unlock").addEventListener("click", () => {
+      const okHer = herDate.value === HER;
+      const okMy = myDate.value === MY;
+      if (okHer && okMy) {
+        gateHint.textContent = "";
+        gate.classList.add("hidden");
+        question.classList.remove("hidden");
+        burst(40);
+        return;
+      }
+      gateTries++;
+      [herDate, myDate].forEach((el, i) => {
+        const wrong = i === 0 ? !okHer : !okMy;
+        if (wrong) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+      });
+      gateHint.classList.add("err");
+      const msgs = [
+        "Mmh non, ce n'est pas la bonne recette. 🤨",
+        "Toujours pas... un indice : t'es un 18, moi un 20. 😉",
+        "Concentre-toi petit chef, je sais que tu connais nos dates. 🍷",
+        "Allez je t'aide : novembre pour toi, juin pour moi.",
+      ];
+      gateHint.textContent = msgs[Math.min(gateTries - 1, msgs.length - 1)];
+    });
+
+    // ---- The dodging "Non" button ----
+    const answers = document.querySelector(".answers");
+    const no = document.getElementById("no");
+    const yes = document.getElementById("yes");
+    const counter = document.getElementById("counter");
+    let dodges = 0;
+
+    const noMessages = [
+      "Non", "T'es sûre ?", "Vraiment ?", "Réfléchis...", "Allez quoi 🥺",
+      "Le bowling t'attend 🎳", "Rémy serait déçu 🐀", "Dernière chance...",
+      "Bon, OK, attrape-moi 😏", "Impossible héhé",
+    ];
+
+    function dodge() {
+      dodges++;
+      const area = answers.getBoundingClientRect();
+      const nb = no.getBoundingClientRect();
+      const maxX = Math.max(area.width - nb.width, 0);
+      const x = (Math.random() * 2 - 1) * Math.min(maxX, 140);
+      const y = (Math.random() * 2 - 1) * 120;
+      no.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random()*30-15)|0}deg)`;
+      no.textContent = noMessages[Math.min(dodges, noMessages.length - 1)];
+
+      const scale = Math.min(1 + dodges * 0.12, 2.2);
+      yes.style.fontSize = `${1.02 * scale}rem`;
+      yes.style.padding = `${0.9 * Math.min(scale, 1.6)}rem ${1.4 * Math.min(scale, 1.6)}rem`;
+
+      counter.textContent = dodges === 1
+        ? "Tu as essayé de dire non. Une fois. 👀"
+        : `Tentatives de « non » : ${dodges} 😅`;
+    }
+
+    no.addEventListener("mouseenter", dodge);
+    no.addEventListener("click", dodge);
+    no.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, { passive: false });
+
+    // ---- Yes ----
+    yes.addEventListener("click", () => {
+      question.classList.add("hidden");
+      done.classList.remove("hidden");
+      const title = document.getElementById("finalTitle");
+      const text = document.getElementById("finalText");
+      if (dodges === 0) {
+        title.innerHTML = '<span class="grad">Direct un oui ?!</span>';
+        text.innerHTML = "Sans hésiter ?! 🥹 T'es incroyable.<br/>Je réserve la piste tout de suite.";
+      } else {
+        title.innerHTML = '<span class="grad">Oh, vraiment ?!</span>';
+        text.innerHTML = `Après ${dodges} « non »... tu finis par dire oui ?! 🥹<br/>J'avoue je m'y attendais pas. Je réserve la piste tout de suite.`;
+      }
+      burst(160);
+    });
+
+    // ---- Confetti (warm bistro palette) ----
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    function size() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    size(); addEventListener("resize", size);
+    const COLORS = ["#c2192c", "#e7b54a", "#c8763c", "#7a7b3f", "#f6ead0"];
+    function burst(n) {
+      for (let i = 0; i < n; i++) {
+        pieces.push({
+          x: innerWidth / 2 + (Math.random()*2-1)*120, y: innerHeight / 2,
+          vx: (Math.random()*2-1) * 7, vy: (Math.random() * -11) - 4,
+          g: 0.28 + Math.random()*0.12, s: 5 + Math.random()*7,
+          rot: Math.random()*Math.PI, vr: (Math.random()*2-1)*0.3,
+          c: COLORS[(Math.random()*COLORS.length)|0], life: 1,
+        });
+      }
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces = pieces.filter(p => p.life > 0 && p.y < innerHeight + 40);
+      for (const p of pieces) {
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.004;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6); ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

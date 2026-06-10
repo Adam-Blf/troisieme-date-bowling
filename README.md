@@ -1,0 +1,33 @@
+# 🐀🎳 Un troisième date bowling ?
+
+Mini-site one-page pour poser **une** question. Direction artistique **Ratatouille** ·
+bistro parisien, ciel de Paris la nuit, guirlandes chaudes, nappe à carreaux,
+palette cuivre / rouge tomate / crème parchemin.
+
+## Comment ça marche
+
+1. **Porte d'entrée** · il faut entrer les deux bonnes dates de naissance
+   pour passer en cuisine (sinon Rémy te recale).
+2. **La question** · « Veux-tu venir à un troisième date bowling avec moi ? »
+   - Le bouton **Non** s'enfuit à chaque survol / clic et change de message.
+   - Le bouton **Oui** grossit à chaque « non » esquivé.
+3. **La chute** · le « Oui » déclenche un message surpris (« Oh, vraiment ?! »)
+   + confettis aux couleurs du bistro. Le ton s'adapte au nombre de « non ».
+
+## Stack
+
+- Un seul fichier `index.html` · HTML + CSS + JS vanilla, zéro dépendance.
+- Confettis sur `<canvas>`, skyline Eiffel en SVG inline, fonts Google
+  (Playfair Display + Caveat + Plus Jakarta Sans).
+
+## Lancer
+
+Ouvrir `index.html` dans un navigateur. C'est tout.
+
+## Déployer
+
+```bash
+npx vercel --prod
+```
+
+Hébergement statique pur, déployable partout (Vercel, Netlify, GitHub Pages).
