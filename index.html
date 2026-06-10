@@ -3,235 +3,465 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Un troisième date ? 🐀🎳</title>
-  <meta name="description" content="J'ai une question pour toi... (façon Ratatouille)" />
+  <title>Un troisième date ?</title>
+  <meta name="description" content="J'ai une question pour toi... une carte, une bougie, et le bowling." />
+  <meta name="theme-color" content="#0b1120" />
+  <!-- Open Graph: this page is meant to be sent as a link -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="J'ai une question pour toi..." />
+  <meta property="og:description" content="Une carte aux chandelles, une bougie qui vacille, et un troisième date qui t'attend. 🐀🎳" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="J'ai une question pour toi..." />
+  <meta name="twitter:description" content="Une carte aux chandelles, et un troisième date qui t'attend. 🐀🎳" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐀</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,700&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Ratatouille art direction · Paris bistro warmth */
-      --night: #131a2e;        /* Paris night sky */
-      --night-2: #1d2742;
-      --cream: #f6ead0;        /* parchment / tablecloth */
-      --cream-soft: #fbf4e3;
-      --ink: #2a1d12;          /* warm brown text */
-      --tomato: #c2192c;       /* signature red */
-      --tomato-dk: #8f1020;
-      --copper: #c8763c;       /* copper pots */
-      --gold: #e7b54a;         /* warm lamp glow */
-      --olive: #7a7b3f;
-      --muted: #8a6f52;
-      --border: rgba(42, 29, 18, 0.14);
-      --radius: 1.6rem;
+      /* "Carte aux chandelles" — Ratatouille candlelit menu */
+      --night: #0b1120;
+      --night-2: #121d33;
+      --night-3: #0a0f1c;
+      --amber: #e7b25a;
+      --amber-bright: #f6d79c;
+      --wine: #a82b39;
+      --wine-dk: #6f1822;
+      --paper: #f6eddb;
+      --paper-2: #efe3cb;
+      --paper-edge: #e3d3b2;
+      --ink: #241a10;        /* 12.4:1 on paper — strong */
+      --ink-2: #5b4a32;      /* 5.1:1 on paper — passes AA */
+      --line: rgba(120, 78, 30, 0.45);
+      --gold-line: rgba(231, 178, 90, 0.55);
+      --shadow-1: 0 2px 6px rgba(0,0,0,.18);
+      --shadow-2: 0 18px 40px -18px rgba(0,0,0,.55);
+      --shadow-3: 0 48px 100px -36px rgba(0,0,0,.85);
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --ease-out: cubic-bezier(.22, 1, .36, 1);   /* punchy ease-out (Emil) */
+      --spring: cubic-bezier(.34, 1.56, .64, 1);  /* slight overshoot for the taunt */
+      --r: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
+    html, body { min-height: 100%; }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(900px 480px at 50% -8%, rgba(231, 181, 74, 0.28), transparent 60%),
-        radial-gradient(700px 500px at 12% 8%, rgba(200, 118, 60, 0.18), transparent 55%),
-        linear-gradient(170deg, var(--night), var(--night-2) 60%, #0e1322);
-      min-height: 100%;
+      font-family: "Jost", system-ui, sans-serif;
+      color: var(--paper);
+      background: var(--night-3);
+      min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 1.5rem;
-      overflow-x: hidden;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      overflow: hidden;
       position: relative;
     }
 
-    /* Paris skyline + Eiffel silhouette */
-    .skyline {
-      position: fixed; inset: auto 0 0 0; height: 38vh; z-index: 0;
-      pointer-events: none; opacity: 0.55;
+    /* ---------- cinematic background ---------- */
+    .bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%230b1020'%3E%3Crect x='0' y='220' width='1200' height='80'/%3E%3Crect x='40' y='160' width='80' height='140'/%3E%3Crect x='150' y='190' width='60' height='110'/%3E%3Crect x='240' y='150' width='90' height='150'/%3E%3Crect x='360' y='195' width='70' height='105'/%3E%3Crect x='900' y='150' width='80' height='150'/%3E%3Crect x='1010' y='180' width='60' height='120'/%3E%3Crect x='1095' y='160' width='80' height='140'/%3E%3Cpath d='M600 60 L575 230 L625 230 Z'/%3E%3Cpath d='M567 235 L633 235 L640 300 L560 300 Z'/%3E%3Crect x='592' y='40' width='16' height='40'/%3E%3C/g%3E%3C/svg%3E") bottom center / cover no-repeat;
+        radial-gradient(130% 90% at 50% 118%, rgba(231,178,90,.26), transparent 52%),
+        radial-gradient(80% 60% at 80% 6%, rgba(168,43,57,.16), transparent 60%),
+        radial-gradient(90% 70% at 18% -4%, rgba(231,178,90,.10), transparent 55%),
+        linear-gradient(180deg, var(--night-2), var(--night) 65%, var(--night-3));
+    }
+    /* slow warm breathing glow */
+    .bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(60% 50% at 50% 100%, rgba(246,215,156,.16), transparent 60%);
+      animation: breathe 7s ease-in-out infinite;
+    }
+    @keyframes breathe { 0%,100%{opacity:.55;} 50%{opacity:1;} }
+
+    /* out-of-focus bistro lights */
+    .bokeh { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .bokeh i {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(246,215,156,.95), rgba(231,178,90,.28) 45%, transparent 70%);
+      filter: blur(2px); opacity: .5;
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0%   { transform: translateY(24px) scale(.92); opacity: 0; }
+      18%  { opacity: .75; }
+      82%  { opacity: .45; }
+      100% { transform: translateY(-70px) scale(1.08); opacity: 0; }
     }
 
-    /* warm string lights across the top */
-    .lights {
-      position: fixed; top: 0; left: -5%; width: 110%; height: 60px; z-index: 1;
-      pointer-events: none; display: flex; justify-content: space-around; align-items: flex-start;
+    /* film grain */
+    .grain {
+      position: fixed; inset: -60%; z-index: 2; pointer-events: none; opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain .7s steps(3) infinite;
     }
-    .lights span {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px 3px rgba(231, 181, 74, 0.6);
-      margin-top: calc(8px + var(--d, 0) * 14px);
-      animation: twinkle 2.4s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 0.18s);
-    }
-    @keyframes twinkle { 0%,100%{opacity:.45;} 50%{opacity:1;} }
+    @keyframes grain { 0%{transform:translate(0,0);} 33%{transform:translate(-3%,2%);} 66%{transform:translate(2%,-3%);} 100%{transform:translate(-1%,1%);} }
 
-    .scene { width: min(620px, 100%); position: relative; z-index: 3; }
+    /* vignette to focus the card */
+    .vignette { position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      box-shadow: inset 0 0 220px 60px rgba(5,8,16,.7); }
+
+    /* ---------- the menu card ---------- */
+    .scene { width: min(560px, 100%); position: relative; z-index: 5; }
+
+    .stage { display: grid;
+      transform: perspective(1100px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+      transform-style: preserve-3d; }
+    .stage > .card { grid-area: 1 / 1; }
 
     .card {
       position: relative;
       background:
-        repeating-linear-gradient(45deg, transparent 0 22px, rgba(194, 25, 44, 0.025) 22px 23px),
-        var(--cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(1.75rem, 5vw, 3rem);
-      box-shadow: 0 28px 70px -28px rgba(0, 0, 0, 0.75), inset 0 0 0 6px rgba(251, 244, 227, 0.6);
-      animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        radial-gradient(140% 120% at 50% -10%, var(--paper) 0%, var(--paper-2) 62%, var(--paper-edge) 100%);
+      color: var(--ink);
+      border-radius: var(--r);
+      padding: clamp(2rem, 5.5vw, 3.5rem) clamp(1.5rem, 5vw, 3rem) clamp(1.75rem, 5vw, 3rem);
+      text-align: center;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.55),
+        inset 0 0 60px rgba(180,120,40,.07),
+        var(--shadow-3);
+      transition: opacity .5s var(--ease), transform .5s var(--ease);
     }
-    /* red bistro ribbon on top */
+    /* engraved gold frame */
+    .card::after {
+      content: ""; position: absolute; inset: 13px;
+      border: 1px solid var(--gold-line);
+      border-radius: calc(var(--r) - 7px);
+      pointer-events: none;
+      box-shadow: inset 0 0 0 3px rgba(246,237,219,.45);
+    }
+    /* paper torn-light edge */
     .card::before {
-      content: "";
-      position: absolute; left: 1.4rem; right: 1.4rem; top: -10px; height: 14px;
-      border-radius: 8px;
-      background: repeating-linear-gradient(90deg, var(--tomato) 0 18px, var(--cream-soft) 18px 36px);
-      box-shadow: 0 6px 16px -6px rgba(194, 25, 44, 0.6);
+      content: ""; position: absolute; inset: 0; border-radius: var(--r);
+      box-shadow: inset 0 -30px 50px -30px rgba(111,24,34,.18);
+      pointer-events: none;
     }
 
-    @keyframes rise { from { opacity: 0; transform: translateY(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+    /* card enter / exit */
+    .card.is-leaving { opacity: 0; transform: translateY(-10px) scale(.985); }
+    [hidden] { display: none !important; }
+
+    /* candle pair */
+    .candles { display: flex; justify-content: center; gap: 2.4rem; margin-bottom: .35rem; }
+    .candle { position: relative; width: 12px; height: 30px; }
+    .candle .stick { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 7px; height: 20px; border-radius: 3px;
+      background: linear-gradient(180deg, #f3e6c8, #d9c096); box-shadow: var(--shadow-1); }
+    .candle .flame { position: absolute; bottom: 18px; left: 50%; width: 9px; height: 16px;
+      transform: translateX(-50%); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff7d6, var(--amber-bright) 40%, var(--wine) 110%);
+      box-shadow: 0 -2px 18px 4px rgba(246,215,156,.7);
+      transform-origin: bottom center;
+      animation: flicker 1.6s ease-in-out infinite; }
+    .candle:nth-child(2) .flame { animation-delay: .5s; animation-duration: 1.9s; }
+    @keyframes flicker {
+      0%,100% { transform: translateX(-50%) rotate(-2deg) scaleY(1); opacity: .92; }
+      25% { transform: translateX(-50%) rotate(3deg) scaleY(1.08); opacity: 1; }
+      50% { transform: translateX(-52%) rotate(-1deg) scaleY(.96); opacity: .85; }
+      75% { transform: translateX(-48%) rotate(2deg) scaleY(1.05); opacity: 1; }
+    }
+
+    /* self-drawing engraved ornament */
+    .ornament { display: block; margin: .4rem auto 1.1rem; width: 132px; height: 22px; overflow: visible; }
+    .ornament path, .ornament line { stroke: var(--wine-dk); stroke-width: 1.4; fill: none;
+      stroke-linecap: round; }
+    .ornament .gem { fill: var(--wine); stroke: none; }
+    .card .ornament path, .card .ornament line {
+      stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .card.in .ornament path, .card.in .ornament line {
+      animation: draw 1.1s var(--ease) .25s forwards; }
+    .card.in .ornament .gem { animation: gem .5s var(--ease) 1s both; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes gem { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+    .ornament .gem { transform-box: fill-box; transform-origin: center; opacity: 0; }
 
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--tomato-dk);
-      background: rgba(194, 25, 44, 0.08);
-      border: 1px solid rgba(194, 25, 44, 0.18);
-      padding: 0.4rem 0.8rem; border-radius: 999px; margin-bottom: 1.2rem;
+      display: inline-block;
+      font-size: .72rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase;
+      color: var(--wine-dk); margin-bottom: 1.1rem;
     }
 
     h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(1.8rem, 5.6vw, 2.9rem);
-      line-height: 1.04; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.7rem;
-      color: var(--ink);
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600; font-optical-sizing: auto;
+      font-size: clamp(1.95rem, 6.4vw, 3.05rem);
+      line-height: 1.07; letter-spacing: -.012em; color: var(--ink);
     }
-    h1 .grad {
-      font-style: italic;
-      color: var(--tomato);
-      text-shadow: 0 1px 0 rgba(231, 181, 74, 0.4);
+    h1 em { font-style: italic; color: var(--wine); font-weight: 600; }
+
+    .lead {
+      font-family: "Cormorant Garamond", serif; font-style: italic;
+      font-size: clamp(1.08rem, 3.4vw, 1.34rem);
+      color: var(--ink-2); line-height: 1.5; margin: 1.05rem auto 0; max-width: 32ch;
     }
-    .script { font-family: "Caveat", cursive; color: var(--copper); font-weight: 700; }
 
-    p.lead { color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
-
-    .field { margin-top: 1.4rem; }
-    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--ink); margin-bottom: 0.45rem; }
+    /* fields */
+    .fields { margin-top: 1.7rem; display: grid; gap: 1.15rem; text-align: left; }
+    .field label {
+      display: block; font-size: .7rem; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--ink-2); margin-bottom: .4rem; padding-left: .15rem;
+    }
     .field input {
-      width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
-      background: var(--cream-soft);
-      border: 1.5px solid var(--border); border-radius: 0.85rem;
-      padding: 0.8rem 1rem; outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s; color-scheme: light;
+      width: 100%; min-height: 46px; font-family: "Jost", sans-serif; font-size: 1rem;
+      color: var(--ink); background: rgba(255,255,255,.5);
+      border: none; border-bottom: 1.5px solid rgba(111,24,34,.3);
+      border-radius: 8px 8px 0 0; padding: .7rem .9rem; outline: none; color-scheme: light;
+      transition: border-color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
     }
-    .field input:focus { border-color: var(--tomato); box-shadow: 0 0 0 4px rgba(194, 25, 44, 0.14); }
-    .field input.shake { animation: shake 0.4s; border-color: var(--tomato); }
-    @keyframes shake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-8px);} 40%,80%{transform:translateX(8px);} }
+    .field input:hover { background: rgba(255,255,255,.66); }
+    .field input:focus-visible {
+      border-bottom-color: var(--wine); background: rgba(255,255,255,.85);
+      box-shadow: 0 8px 22px -14px var(--wine), 0 2px 0 0 var(--wine);
+    }
+    .field input.shake { animation: shake .42s var(--ease); }
+    @keyframes shake { 0%,100%{transform:translateX(0);} 18%,58%{transform:translateX(-7px);} 38%,78%{transform:translateX(7px);} }
 
-    .btn { font-family: inherit; font-weight: 800; font-size: 1.02rem; border: none; cursor: pointer; border-radius: 0.85rem; padding: 0.9rem 1.4rem; transition: transform 0.15s, box-shadow 0.2s, filter 0.2s; }
+    /* buttons */
+    /* position:relative is load-bearing — it makes #yes z-index:6 win so "Non" never steals the click. Do not remove. */
+    .btn {
+      position: relative; font-family: "Jost", sans-serif; font-weight: 600;
+      font-size: .92rem; letter-spacing: .07em; text-transform: uppercase;
+      border: none; cursor: pointer; border-radius: 999px; min-height: 46px;
+      padding: .85rem 1.7rem; overflow: hidden;
+      transition: transform .18s var(--ease), box-shadow .3s var(--ease), filter .25s var(--ease);
+    }
+    .btn:active { transform: scale(.96); }
+    .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
     .btn-primary {
-      width: 100%; margin-top: 1.5rem; color: var(--cream-soft);
-      background: linear-gradient(180deg, var(--tomato), var(--tomato-dk));
-      box-shadow: 0 16px 36px -16px var(--tomato-dk);
+      width: 100%; margin-top: 1.7rem; color: var(--paper);
+      background: linear-gradient(180deg, var(--wine), var(--wine-dk));
+      box-shadow: 0 16px 34px -16px var(--wine-dk), inset 0 1px 0 rgba(255,255,255,.18);
     }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 22px 40px -16px var(--wine-dk); }
+    /* shimmer sweep */
+    .btn-primary::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.35) 50%, transparent 80%);
+      transform: translateX(-130%);
+    }
+    .btn-primary:hover::after { animation: sweep .8s var(--ease); }
+    @keyframes sweep { to { transform: translateX(130%); } }
 
-    .hint { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); text-align: center; min-height: 1.2em; font-family: "Caveat", cursive; font-size: 1.1rem; }
-    .hint.err { color: var(--tomato); }
+    .hint {
+      margin-top: 1rem; min-height: 1.5em;
+      font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.12rem;
+      color: var(--ink-2); transition: color .2s;
+    }
+    .hint.err { color: var(--wine); animation: hintpop .35s var(--ease); }
+    @keyframes hintpop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    .hidden { display: none !important; }
-
-    .answers { position: relative; margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; min-height: 70px; }
+    /* answers */
+    .answers { position: relative; margin-top: 2.1rem; display: flex; gap: 1rem;
+      flex-wrap: wrap; justify-content: center; align-items: center; min-height: 64px; }
     #yes {
-      color: var(--cream-soft);
-      background: linear-gradient(180deg, var(--olive), #5c5d2c);
-      box-shadow: 0 16px 36px -16px #4a4b22;
-      transition: transform 0.15s, box-shadow 0.2s, font-size 0.25s, padding 0.25s; z-index: 5;
+      color: #2a1e08;
+      background: linear-gradient(180deg, var(--amber-bright), var(--amber));
+      box-shadow: 0 16px 34px -16px rgba(231,178,90,.85), inset 0 1px 0 rgba(255,255,255,.5);
+      transition: transform .18s var(--ease), box-shadow .3s var(--ease), font-size .3s var(--ease), padding .3s var(--ease);
+      z-index: 6;
     }
-    #yes:hover { transform: translateY(-2px) scale(1.03); }
+    #yes:hover { transform: translateY(-2px) scale(1.04); }
+    #yes.tempting { animation: tempt 1.1s ease-in-out infinite; }
+    @keyframes tempt {
+      0%,100% { box-shadow: 0 16px 34px -16px rgba(231,178,90,.85), 0 0 0 0 rgba(246,215,156,.55); }
+      50% { box-shadow: 0 18px 38px -16px rgba(231,178,90,1), 0 0 30px 6px rgba(246,215,156,.55); }
+    }
     #no {
-      color: var(--ink); background: var(--cream-soft);
-      border: 1.5px solid var(--border);
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); position: relative;
+      color: var(--ink-2); background: transparent;
+      border: 1.5px solid rgba(111,24,34,.4);
+      transition: transform .28s var(--ease), opacity .28s var(--ease), border-color .25s;
+      will-change: transform;
+    }
+    #no:hover { border-color: var(--wine); }
+    /* the taunt: text sticks its tongue out each time it dodges */
+    #no .taunt-txt { display: inline-block; animation: taunt .5s var(--spring); }
+    @keyframes taunt {
+      0% { transform: rotate(0) scale(1); }
+      30% { transform: rotate(-8deg) scale(1.14); }
+      55% { transform: rotate(7deg) scale(1.06); }
+      80% { transform: rotate(-3deg) scale(1.02); }
+      100% { transform: rotate(0) scale(1); }
     }
 
-    .counter { margin-top: 1.3rem; text-align: center; font-size: 1.1rem; color: var(--muted); min-height: 1.2em; font-family: "Caveat", cursive; }
+    .counter {
+      margin-top: 1.4rem; min-height: 1.5em;
+      font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.12rem; color: var(--ink-2);
+    }
 
-    .final { text-align: center; }
-    .final .emoji { font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1; animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    @keyframes pop { 0%{transform:scale(0) rotate(-20deg);opacity:0;} 60%{transform:scale(1.25) rotate(8deg);} 100%{transform:scale(1) rotate(0);opacity:1;} }
-    .final h2 { font-family: "Playfair Display", serif; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: 800; letter-spacing: -0.01em; margin: 0.9rem 0 0.6rem; }
-    .final h2 .grad { font-style: italic; color: var(--tomato); }
-    .final p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
-    .final .meta { margin-top: 1.5rem; font-size: 1.15rem; color: var(--copper); font-family: "Caveat", cursive; }
+    /* final */
+    .final .hero { font-size: clamp(2.6rem, 12vw, 4.2rem); line-height: 1;
+      animation: pop .7s var(--ease) both; }
+    @keyframes pop { 0%{transform:scale(0) rotate(-18deg);opacity:0;} 58%{transform:scale(1.22) rotate(7deg);} 100%{transform:scale(1) rotate(0);opacity:1;} }
+    .final h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(1.85rem, 5.8vw, 2.75rem);
+      line-height: 1.1; margin-top: .9rem; color: var(--ink); }
+    .final h2 em { font-style: italic; color: var(--wine); }
+    .final p { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.22rem;
+      color: var(--ink-2); line-height: 1.55; margin-top: .85rem; }
+    .signature { font-family: "Pinyon Script", cursive; font-size: 1.9rem; color: var(--wine);
+      margin-top: 1.3rem; line-height: 1; }
+    .final .meta { margin-top: .5rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--wine-dk); font-family: "Jost", sans-serif; font-style: normal; }
 
-    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
-    .foot { margin-top: 1.5rem; text-align: center; font-size: 1rem; color: rgba(246, 234, 208, 0.55); font-family: "Caveat", cursive; }
+    /* staggered reveal of card content */
+    .reveal { opacity: 0; }
+    .card.in .reveal { animation: rise .7s var(--ease) both; animation-delay: calc(var(--d, 0) * 95ms + 120ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+    .foot { margin-top: 1.6rem; text-align: center; font-family: "Cormorant Garamond", serif;
+      font-style: italic; font-size: 1rem; color: rgba(246,237,219,.5); }
+
+    @media (max-width: 380px) {
+      .candles { gap: 1.6rem; }
+      h1 { font-size: 1.85rem; }
+    }
+
+    /* ---------- reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important; }
+      .bg::after, .bokeh, .grain, .candle .flame { animation: none !important; }
+      .bokeh, .grain { display: none; }
+      .reveal { opacity: 1; }
+      .card .ornament path, .card .ornament line { stroke-dashoffset: 0; }
+      .ornament .gem { opacity: 1; }
+    }
   </style>
 </head>
 <body>
-  <div class="skyline"></div>
-  <div class="lights" id="lights"></div>
-  <canvas id="confetti"></canvas>
+  <div class="bg"></div>
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
 
   <main class="scene">
-    <!-- STAGE 1 : GATE -->
-    <section class="card" id="gate">
-      <span class="eyebrow">🐀 Chez Gusteau · accès cuisine</span>
-      <h1>Hé, petit chef. <span class="grad">Prouve que c'est bien toi.</span></h1>
-      <p class="lead">Deux dates de naissance à entrer pour passer en cuisine. Anyone can cook... mais pas n'importe qui peut entrer. 😏</p>
+    <div class="stage">
 
-      <div class="field">
-        <label for="herDate">Ta date de naissance à toi</label>
-        <input type="date" id="herDate" />
-      </div>
-      <div class="field">
-        <label for="myDate">Et la mienne (tu la connais, non ? 👀)</label>
-        <input type="date" id="myDate" />
-      </div>
+      <!-- STAGE 1 : GATE -->
+      <section class="card in" id="gate">
+        <div class="candles reveal" style="--d:0" aria-hidden="true">
+          <span class="candle"><span class="flame"></span><span class="stick"></span></span>
+          <span class="candle"><span class="flame"></span><span class="stick"></span></span>
+        </div>
+        <svg class="ornament reveal" style="--d:0" viewBox="0 0 132 22" aria-hidden="true">
+          <line x1="6" y1="11" x2="52" y2="11" pathLength="1" />
+          <line x1="80" y1="11" x2="126" y2="11" pathLength="1" />
+          <path d="M52 11 q6 -7 14 0 q-6 7 -14 0 Z" pathLength="1" />
+          <rect class="gem" x="63" y="8" width="6" height="6" transform="rotate(45 66 11)" />
+        </svg>
+        <span class="eyebrow reveal" style="--d:1">Chez Gusteau · accès réservé</span>
+        <h1 class="reveal" style="--d:2">Hé, petit chef.<br /><em>prouve que c'est toi.</em></h1>
+        <p class="lead reveal" style="--d:3">« Anyone can cook »... mais pas n'importe qui passe en cuisine. Deux dates de naissance, et la porte s'ouvre.</p>
 
-      <button class="btn btn-primary" id="unlock">Entrer en cuisine 🔓</button>
-      <p class="hint" id="gateHint"></p>
-    </section>
+        <div class="fields reveal" style="--d:4">
+          <div class="field">
+            <label for="herDate">Ta date de naissance à toi</label>
+            <input type="date" id="herDate" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="myDate">Et la mienne — tu la connais, non ?</label>
+            <input type="date" id="myDate" autocomplete="off" />
+          </div>
+        </div>
 
-    <!-- STAGE 2 : QUESTION -->
-    <section class="card hidden" id="question">
-      <span class="eyebrow">🎳 Le plat du jour</span>
-      <h1>Veux-tu venir à un <span class="grad">troisième date bowling</span> avec moi ?</h1>
-      <p class="lead script">« La bonne cuisine, c'est comme une troisième date : ça se tente. »</p>
+        <button class="btn btn-primary reveal" style="--d:5" id="unlock">Entrer en cuisine</button>
+        <p class="hint reveal" style="--d:6" id="gateHint" role="status" aria-live="polite"></p>
+      </section>
 
-      <div class="answers">
-        <button class="btn" id="yes">Oui 🥹</button>
-        <button class="btn" id="no">Non</button>
-      </div>
-      <p class="counter" id="counter"></p>
-    </section>
+      <!-- STAGE 2 : QUESTION -->
+      <section class="card" id="question" hidden>
+        <svg class="ornament reveal" style="--d:0" viewBox="0 0 132 22" aria-hidden="true">
+          <line x1="6" y1="11" x2="52" y2="11" pathLength="1" />
+          <line x1="80" y1="11" x2="126" y2="11" pathLength="1" />
+          <path d="M52 11 q6 -7 14 0 q-6 7 -14 0 Z" pathLength="1" />
+          <rect class="gem" x="63" y="8" width="6" height="6" transform="rotate(45 66 11)" />
+        </svg>
+        <span class="eyebrow reveal" style="--d:1">Le plat du jour</span>
+        <h1 class="reveal" style="--d:2">Veux-tu venir à un<br /><em>troisième date bowling</em><br />avec moi ?</h1>
+        <p class="lead reveal" style="--d:3">La bonne cuisine, c'est comme une troisième date : il faut oser la tenter.</p>
 
-    <!-- STAGE 3 : FINAL -->
-    <section class="card final hidden" id="done">
-      <div class="emoji" id="finalEmoji">🐀🎳</div>
-      <h2 id="finalTitle"><span class="grad">Oh, vraiment ?!</span></h2>
-      <p id="finalText">Tu veux bien ?! Attends... laisse-moi reprendre mes esprits. 🥹<br/>Je réserve la piste tout de suite.</p>
-      <p class="meta">Strike garanti. Ou au moins une très bonne ratatouille après. 💫</p>
-    </section>
+        <div class="answers reveal" style="--d:4">
+          <button class="btn" id="yes">Oui</button>
+          <button class="btn" id="no">Non</button>
+        </div>
+        <p class="counter" id="counter" role="status" aria-live="polite"></p>
+      </section>
 
-    <p class="foot">fait avec un peu trop de soin · bon appétit 🍷</p>
+      <!-- STAGE 3 : FINAL -->
+      <section class="card final" id="done" hidden>
+        <div class="hero" id="finalEmoji" aria-hidden="true">🐀🎳</div>
+        <h2 id="finalTitle"><em>Oh, vraiment ?!</em></h2>
+        <p id="finalText">Tu veux bien ?! Laisse-moi reprendre mes esprits...<br />je réserve la piste tout de suite.</p>
+        <p class="signature">à très vite,</p>
+        <p class="meta">Strike garanti · ou au moins une très bonne soirée</p>
+      </section>
+
+    </div>
+    <p class="foot">fait avec un peu trop de soin · bon appétit</p>
   </main>
 
   <script>
-    // string lights
-    const lc = document.getElementById("lights");
-    for (let i = 0; i < 36; i++) {
-      const s = document.createElement("span");
-      s.style.setProperty("--i", i);
-      s.style.setProperty("--d", Math.abs(Math.sin(i * 0.9)).toFixed(2));
-      lc.appendChild(s);
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- bokeh ---------- */
+    if (!reduced) {
+      const bk = document.getElementById("bokeh");
+      for (let i = 0; i < 16; i++) {
+        const b = document.createElement("i");
+        const s = 14 + Math.random() * 60;
+        b.style.width = b.style.height = s + "px";
+        b.style.left = Math.random() * 100 + "%";
+        b.style.top = Math.random() * 100 + "%";
+        b.style.animationDuration = (7 + Math.random() * 9) + "s";
+        b.style.animationDelay = (-Math.random() * 12) + "s";
+        b.style.opacity = (0.25 + Math.random() * 0.4).toFixed(2);
+        bk.appendChild(b);
+      }
     }
 
-    // ---- Birthday gate ----
-    // Elle (toi qui lis) : 18/11/2004  ·  Moi (Adam) : 20/06/2004
+    /* ---------- decorative pointer parallax (spring-smoothed, desktop only) ---------- */
+    const fineHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!reduced && fineHover) {
+      const stage = document.querySelector(".stage");
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      addEventListener("pointermove", (e) => {
+        tx = (e.clientX / innerWidth) - 0.5;   // -0.5 .. 0.5
+        ty = (e.clientY / innerHeight) - 0.5;
+      });
+      (function loop() {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; // lerp = spring-like easing
+        stage.style.setProperty("--rx", (cx * 7).toFixed(2) + "deg");
+        stage.style.setProperty("--ry", (-cy * 7).toFixed(2) + "deg");
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    /* ---------- stage transitions ---------- */
+    function transition(fromEl, toEl) {
+      const go = () => {
+        fromEl.hidden = true; fromEl.classList.remove("in", "is-leaving");
+        toEl.hidden = false;
+        // force reflow so the reveal animations replay
+        void toEl.offsetWidth;
+        requestAnimationFrame(() => {
+          toEl.classList.add("in");
+          // move keyboard focus into the new stage (WCAG 2.4.3)
+          const target = toEl.querySelector("input, button");
+          if (target) target.focus({ preventScroll: true });
+        });
+      };
+      if (reduced) return go();
+      fromEl.classList.add("is-leaving");
+      setTimeout(go, 360);
+    }
+
+    /* ---------- birthday gate ----------  Elle : 18/11/2004 · Moi (Adam) : 20/06/2004 */
     const HER = "2004-11-18";
     const MY = "2004-06-20";
 
@@ -248,27 +478,26 @@
       const okMy = myDate.value === MY;
       if (okHer && okMy) {
         gateHint.textContent = "";
-        gate.classList.add("hidden");
-        question.classList.remove("hidden");
-        burst(40);
+        gateHint.classList.remove("err");
+        burst(46);
+        transition(gate, question);
         return;
       }
       gateTries++;
-      [herDate, myDate].forEach((el, i) => {
-        const wrong = i === 0 ? !okHer : !okMy;
-        if (wrong) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+      [[herDate, okHer], [myDate, okMy]].forEach(([el, ok]) => {
+        if (!ok) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
       });
       gateHint.classList.add("err");
       const msgs = [
-        "Mmh non, ce n'est pas la bonne recette. 🤨",
-        "Toujours pas... un indice : t'es un 18, moi un 20. 😉",
-        "Concentre-toi petit chef, je sais que tu connais nos dates. 🍷",
-        "Allez je t'aide : novembre pour toi, juin pour moi.",
+        "Mmh, ce n'est pas la bonne recette.",
+        "Toujours pas... un indice : toi le 18, moi le 20.",
+        "Concentre-toi, petit chef. Tu connais nos dates.",
+        "Allez, je t'aide : novembre pour toi, juin pour moi.",
       ];
       gateHint.textContent = msgs[Math.min(gateTries - 1, msgs.length - 1)];
     });
 
-    // ---- The dodging "Non" button ----
+    /* ---------- dodging "Non" ---------- */
     const answers = document.querySelector(".answers");
     const no = document.getElementById("no");
     const yes = document.getElementById("yes");
@@ -276,67 +505,75 @@
     let dodges = 0;
 
     const noMessages = [
-      "Non", "T'es sûre ?", "Vraiment ?", "Réfléchis...", "Allez quoi 🥺",
-      "Le bowling t'attend 🎳", "Rémy serait déçu 🐀", "Dernière chance...",
-      "Bon, OK, attrape-moi 😏", "Impossible héhé",
+      "Non", "Trop lente 😏", "Raté !", "Haha, essaie encore",
+      "Tu me touches pas 😝", "Plus vite que ça", "Rémy se moque 🐀",
+      "Désespérée ? 😈", "Abandonne, va", "Jamais tu m'auras 😎",
     ];
 
     function dodge() {
+      if (reduced) return; // respect prefers-reduced-motion (WCAG 2.3.3)
       dodges++;
       const area = answers.getBoundingClientRect();
       const nb = no.getBoundingClientRect();
       const maxX = Math.max(area.width - nb.width, 0);
-      const x = (Math.random() * 2 - 1) * Math.min(maxX, 140);
-      const y = (Math.random() * 2 - 1) * 120;
-      no.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random()*30-15)|0}deg)`;
-      no.textContent = noMessages[Math.min(dodges, noMessages.length - 1)];
+      const x = (Math.random() * 2 - 1) * Math.min(maxX, 130);
+      const y = (Math.random() * 2 - 1) * 108;
+      no.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random() * 26 - 13) | 0}deg)`;
+      no.style.opacity = Math.max(1 - dodges * 0.06, 0.65);
+      const msg = noMessages[Math.min(dodges, noMessages.length - 1)];
+      no.innerHTML = `<span class="taunt-txt">${msg}</span>`; // re-created span replays the taunt wiggle
 
-      const scale = Math.min(1 + dodges * 0.12, 2.2);
-      yes.style.fontSize = `${1.02 * scale}rem`;
-      yes.style.padding = `${0.9 * Math.min(scale, 1.6)}rem ${1.4 * Math.min(scale, 1.6)}rem`;
+      const scale = Math.min(1 + dodges * 0.1, 1.85);
+      yes.style.fontSize = `${0.92 * scale}rem`;
+      yes.style.padding = `${0.85 * Math.min(scale, 1.5)}rem ${1.7 * Math.min(scale, 1.5)}rem`;
+      if (dodges >= 2) yes.classList.add("tempting");
 
       counter.textContent = dodges === 1
-        ? "Tu as essayé de dire non. Une fois. 👀"
-        : `Tentatives de « non » : ${dodges} 😅`;
+        ? "Tu as essayé de dire non. Une fois."
+        : `Tentatives de « non » : ${dodges}`;
     }
-
     no.addEventListener("mouseenter", dodge);
     no.addEventListener("click", dodge);
+    // keyboard: focusing it does NOT move it (avoids a focus trap); pressing it makes it flee
+    no.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); dodge(); } });
     no.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, { passive: false });
 
-    // ---- Yes ----
+    /* ---------- yes ---------- */
     yes.addEventListener("click", () => {
-      question.classList.add("hidden");
-      done.classList.remove("hidden");
       const title = document.getElementById("finalTitle");
       const text = document.getElementById("finalText");
       if (dodges === 0) {
-        title.innerHTML = '<span class="grad">Direct un oui ?!</span>';
-        text.innerHTML = "Sans hésiter ?! 🥹 T'es incroyable.<br/>Je réserve la piste tout de suite.";
+        title.innerHTML = '<em>Direct un oui ?!</em>';
+        text.innerHTML = "Sans même hésiter ?! T'es incroyable.<br />Je réserve la piste tout de suite.";
       } else {
-        title.innerHTML = '<span class="grad">Oh, vraiment ?!</span>';
-        text.innerHTML = `Après ${dodges} « non »... tu finis par dire oui ?! 🥹<br/>J'avoue je m'y attendais pas. Je réserve la piste tout de suite.`;
+        title.innerHTML = '<em>Oh, vraiment ?!</em>';
+        text.innerHTML = `Après ${dodges} « non »... tu finis par dire oui ?!<br />Je l'avoue, je m'y attendais pas. Je réserve la piste.`;
       }
-      burst(160);
+      transition(question, done);
+      burst(180);
+      setTimeout(() => burst(120), 520);
     });
 
-    // ---- Confetti (warm bistro palette) ----
+    /* ---------- confetti ---------- */
     const canvas = document.getElementById("confetti");
     const ctx = canvas.getContext("2d");
     let pieces = [];
+    let raf = null;
     function size() { canvas.width = innerWidth; canvas.height = innerHeight; }
     size(); addEventListener("resize", size);
-    const COLORS = ["#c2192c", "#e7b54a", "#c8763c", "#7a7b3f", "#f6ead0"];
+    const COLORS = ["#a82b39", "#e7b25a", "#f6d79c", "#6f1822", "#f6eddb"];
     function burst(n) {
+      if (reduced) return;
       for (let i = 0; i < n; i++) {
         pieces.push({
-          x: innerWidth / 2 + (Math.random()*2-1)*120, y: innerHeight / 2,
-          vx: (Math.random()*2-1) * 7, vy: (Math.random() * -11) - 4,
-          g: 0.28 + Math.random()*0.12, s: 5 + Math.random()*7,
-          rot: Math.random()*Math.PI, vr: (Math.random()*2-1)*0.3,
-          c: COLORS[(Math.random()*COLORS.length)|0], life: 1,
+          x: innerWidth / 2 + (Math.random() * 2 - 1) * 130, y: innerHeight / 2,
+          vx: (Math.random() * 2 - 1) * 7.5, vy: (Math.random() * -11) - 4,
+          g: 0.28 + Math.random() * 0.12, s: 5 + Math.random() * 7,
+          rot: Math.random() * Math.PI, vr: (Math.random() * 2 - 1) * 0.32,
+          c: COLORS[(Math.random() * COLORS.length) | 0], life: 1,
         });
       }
+      if (!raf) raf = requestAnimationFrame(tick); // only spin the loop while there are pieces
     }
     function tick() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -345,11 +582,10 @@
         p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.004;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c;
-        ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6); ctx.restore();
+        ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); ctx.restore();
       }
-      requestAnimationFrame(tick);
+      raf = pieces.length ? requestAnimationFrame(tick) : null;
     }
-    tick();
   </script>
 </body>
 </html>
