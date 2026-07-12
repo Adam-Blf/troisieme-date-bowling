@@ -8,18 +8,18 @@
 [![license](https://img.shields.io/github/license/Adam-Blf/troisieme-date-bowling?style=flat-square&color=D4A437)](LICENSE)
 <!-- adam-badges:end -->
 
-Mini-site one-page pour poser **une** question. Direction artistique **Ratatouille** ·
+Mini-site one-page pour poser **une** question. Direction artistique **Ratatouille** -
 bistro parisien, ciel de Paris la nuit, guirlandes chaudes, nappe à carreaux,
 palette cuivre / rouge tomate / crème parchemin.
 
 ## Comment ça marche
 
-1. **Porte d'entrée** · il faut entrer les deux bonnes dates de naissance
+1. **Porte d'entrée** - il faut entrer les deux bonnes dates de naissance
    pour passer en cuisine (sinon Rémy te recale).
-2. **La question** · « Veux-tu venir à un troisième date bowling avec moi ? »
+2. **La question** - « Veux-tu venir à un troisième date bowling avec moi ? »
    - Le bouton **Non** s'enfuit à chaque survol / clic et change de message.
    - Le bouton **Oui** grossit à chaque « non » esquivé.
-3. **La chute** · le « Oui » déclenche un message surpris (« Oh, vraiment ?! »)
+3. **La chute** - le « Oui » déclenche un message surpris (« Oh, vraiment ?! »)
    + confettis aux couleurs du bistro. Le ton s'adapte au nombre de « non ».
 
 ## Architecture
@@ -40,7 +40,7 @@ flowchart TD
 
 ## Stack
 
-- Un seul fichier `index.html` · HTML + CSS + JS vanilla, zéro dépendance.
+- Un seul fichier `index.html` - HTML + CSS + JS vanilla, zéro dépendance.
 - Confettis sur `<canvas>`, skyline Eiffel en SVG inline, fonts Google
   (Playfair Display + Caveat + Plus Jakarta Sans).
 
