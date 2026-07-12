@@ -22,6 +22,22 @@ palette cuivre / rouge tomate / crème parchemin.
 3. **La chute** · le « Oui » déclenche un message surpris (« Oh, vraiment ?! »)
    + confettis aux couleurs du bistro. Le ton s'adapte au nombre de « non ».
 
+## Architecture
+
+```mermaid
+flowchart TD
+    GATE["Porte d'entree<br/>gate des deux dates de naissance"]
+    Q["La question<br/>troisieme date bowling ?"]
+    NON["Bouton Non<br/>fuit + change de message"]
+    OUI["Bouton Oui<br/>grossit a chaque non esquive"]
+    FIN["La chute<br/>message surpris + confettis canvas"]
+    GATE -- dates correctes --> Q
+    GATE -- erreur --> GATE
+    Q --> NON --> Q
+    Q --> OUI --> FIN
+```
+
+
 ## Stack
 
 - Un seul fichier `index.html` · HTML + CSS + JS vanilla, zéro dépendance.
